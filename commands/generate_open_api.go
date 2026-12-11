@@ -43,7 +43,7 @@ func (r *GenerateOpenApi) getString(key, defaultValue string) string {
 
 // Signature The name and signature of the console command.
 func (r *GenerateOpenApi) Signature() string {
-	return "app:generate-open-api"
+	return "openapi:generate"
 }
 
 // Description The console command description.
@@ -53,7 +53,7 @@ func (r *GenerateOpenApi) Description() string {
 
 // Extend The console command extend.
 func (r *GenerateOpenApi) Extend() command.Extend {
-	return command.Extend{Category: "app"}
+	return command.Extend{Category: "openapi"}
 }
 
 // OpenAPI 3.0 specification structure
