@@ -1,0 +1,19 @@
+name: Feature Request
+description: Suggest an enhancement or new capability for Goravel OpenAPI
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What problem does this solve, or what OpenAPI workflow would it improve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the annotation, configuration option, schema output, or CLI behavior you have in mind.
+    validations:
+      required: true

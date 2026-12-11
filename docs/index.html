@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goravel OpenAPI — Documentation</title>
+  <meta name="description" content="Static-analysis OpenAPI 3.0.3 YAML and JSON specification generator for Goravel with controller annotations, validation rule extraction, schema composition, and scenario examples." />
+  <link rel="icon" type="image/svg+xml" href="assets/goravel.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem("openapi-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <style>
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f7;
+      --bg-sidebar: #fbfbfd;
+      --bg-elevated: rgba(255, 255, 255, 0.78);
+      --bg-card: #f5f5f7;
+      --bg-card-hover: #efeff4;
+      --bg-code: #f5f5f7;
+      --bg-inline-code: rgba(0, 0, 0, 0.05);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text: #1d1d1f;
+      --text-muted: #6e6e73;
+      --text-tertiary: #86868b;
+      --text-heading: #1d1d1f;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-soft: rgba(0, 113, 227, 0.1);
+      --accent-border: rgba(0, 113, 227, 0.22);
+      --btn-primary-text: #ffffff;
+      --code-text: #1d1d1f;
+      --inline-code-text: #1d1d1f;
+      --success: #248a3d;
+      --hero-bg: linear-gradient(180deg, #f5f5f7 0%, #fbfbfd 100%);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.06);
+      --sidebar-w: 268px;
+      --header-h: 52px;
+      --radius: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 980px;
+      --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      /* Xcode Light syntax palette */
+      --hl-keyword: #9b2393;
+      --hl-string: #c41a16;
+      --hl-comment: #6c7986;
+      --hl-number: #1c00cf;
+      --hl-type: #0b4f79;
+      --hl-function: #326d74;
+      --hl-property: #643820;
+      --hl-tag: #0b4f79;
+      --hl-attr: #836c28;
+      --hl-meta: #643820;
+      --hl-punctuation: #6e6e73;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #000000;
+      --bg-secondary: #161617;
+      --bg-sidebar: #0b0b0c;
+      --bg-elevated: rgba(22, 22, 23, 0.78);
+      --bg-card: #1c1c1e;
+      --bg-card-hover: #242426;
+      --bg-code: #161618;
+      --bg-inline-code: rgba(255, 255, 255, 0.09);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --text-muted: #a1a1a6;
+      --text-tertiary: #86868b;
+      --text-heading: #f5f5f7;
+      --accent: #2997ff;
+      --accent-hover: #40a5ff;
+      --accent-soft: rgba(41, 151, 255, 0.15);
+      --accent-border: rgba(41, 151, 255, 0.3);
+      --btn-primary-text: #ffffff;
+      --code-text: #f5f5f7;
+      --inline-code-text: #e5e5ea;
+      --success: #30d158;
+      --hero-bg: linear-gradient(180deg, #1c1c1e 0%, #141416 100%);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+      /* Xcode Dark syntax palette */
+      --hl-keyword: #fc5fa3;
+      --hl-string: #fc6a5d;
+      --hl-comment: #7f8c98;
+      --hl-number: #d0bf69;
+      --hl-type: #5dd8ff;
+      --hl-function: #67b7a4;
+      --hl-property: #a167e6;
+      --hl-tag: #5dd8ff;
+      --hl-attr: #d0bf69;
+      --hl-meta: #fd8f3f;
+      --hl-punctuation: #a1a1a6;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      letter-spacing: -0.011em;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.25s var(--ease-apple), color 0.25s var(--ease-apple);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.18s var(--ease-apple);
+    }
+    a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* Top Navbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: var(--bg-elevated);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-heading);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: -0.018em;
+    }
+    .brand:hover { color: var(--text-heading); text-decoration: none; }
+    .brand img { width: 24px; height: 24px; }
+    .version-badge {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .topbar-link {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: -0.008em;
+      transition: color 0.18s var(--ease-apple);
+    }
+    .topbar-link:hover { color: var(--text-heading); text-decoration: none; }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.18s var(--ease-apple), color 0.18s var(--ease-apple), border-color 0.18s var(--ease-apple);
+    }
+    .theme-toggle:hover {
+      background: var(--bg-card);
+      color: var(--text-heading);
+    }
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+    }
+    [data-theme="light"] .icon-sun,
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-heading);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      padding-top: var(--header-h);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 24px 14px 32px;
+      overflow-y: auto;
+      z-index: 40;
+    }
+    .sidebar::-webkit-scrollbar { width: 6px; }
+    .sidebar::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .nav-group { margin-bottom: 24px; }
+    .nav-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-tertiary);
+      padding: 0 12px 8px;
+    }
+    .nav-list { list-style: none; margin: 0; padding: 0; }
+    .nav-list li { margin-bottom: 2px; }
+    .nav-list a {
+      display: block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background-color 0.16s var(--ease-apple), color 0.16s var(--ease-apple);
+    }
+    .nav-list a:hover {
+      background: var(--bg-card);
+      color: var(--text-heading);
+      text-decoration: none;
+    }
+    .nav-list a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background: rgba(0, 0, 0, 0.35);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 35;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    /* Main Content */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 44px 56px 96px;
+      max-width: 980px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 40px;
+      background: var(--hero-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      margin-bottom: 44px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-heading);
+      letter-spacing: -0.032em;
+    }
+    .hero p {
+      margin: 0 0 28px;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+      max-width: 680px;
+      letter-spacing: -0.014em;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+      transition: background-color 0.18s var(--ease-apple), border-color 0.18s var(--ease-apple), transform 0.15s var(--ease-apple), opacity 0.18s var(--ease-apple);
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--btn-primary-text);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: var(--btn-primary-text);
+    }
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text-heading);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-heading);
+      border-color: var(--border-strong);
+    }
+
+    /* Typography & Sections */
+    section {
+      margin-bottom: 56px;
+      scroll-margin-top: calc(var(--header-h) + 28px);
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-heading);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin: 0 0 20px;
+      letter-spacing: -0.024em;
+      line-height: 1.22;
+    }
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin: 30px 0 10px;
+      letter-spacing: -0.016em;
+      scroll-margin-top: calc(var(--header-h) + 28px);
+    }
+    p { margin: 0 0 16px; color: var(--text); }
+    ul { padding-left: 20px; margin: 0 0 18px; }
+    li { margin-bottom: 8px; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: var(--bg-inline-code);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--inline-code-text);
+    }
+
+    .code-wrap {
+      position: relative;
+      margin: 16px 0 24px;
+    }
+    pre {
+      margin: 0;
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--code-text);
+    }
+    pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    pre code.hljs {
+      display: block;
+      background: transparent;
+      padding: 0;
+      color: var(--code-text);
+    }
+
+    /* Syntax Highlighting (Xcode Light / Dark) */
+    .hljs-comment,
+    .hljs-quote { color: var(--hl-comment); font-style: italic; }
+    .hljs-keyword,
+    .hljs-selector-tag,
+    .hljs-subst { color: var(--hl-keyword); font-weight: 500; }
+    .hljs-string,
+    .hljs-doctag,
+    .hljs-regexp,
+    .hljs-template-tag { color: var(--hl-string); }
+    .hljs-number,
+    .hljs-literal,
+    .hljs-symbol,
+    .hljs-bullet { color: var(--hl-number); }
+    .hljs-type,
+    .hljs-built_in,
+    .hljs-class .hljs-title,
+    .hljs-title.class_,
+    .hljs-title.class_.inherited__ { color: var(--hl-type); }
+    .hljs-title.function_,
+    .hljs-function .hljs-title,
+    .hljs-section { color: var(--hl-function); }
+    .hljs-attr,
+    .hljs-attribute,
+    .hljs-property { color: var(--hl-property); }
+    .hljs-tag,
+    .hljs-name { color: var(--hl-tag); }
+    .hljs-tag .hljs-attr { color: var(--hl-attr); }
+    .hljs-meta,
+    .hljs-meta .hljs-keyword { color: var(--hl-meta); }
+    .hljs-punctuation,
+    .hljs-operator { color: var(--hl-punctuation); }
+    .hljs-params,
+    .hljs-variable { color: var(--code-text); }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.16s var(--ease-apple);
+    }
+    .copy-btn:hover { color: var(--text-heading); border-color: var(--accent); }
+    .copy-btn.copied { color: var(--success); border-color: var(--success); }
+
+    /* Callout */
+    .callout {
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin: 18px 0 24px;
+    }
+    .callout strong { color: var(--accent); }
+
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 18px 0 24px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      transition: background-color 0.2s var(--ease-apple), transform 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
+    }
+    .card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .card h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      color: var(--text-heading);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 16px 0 24px;
+      background: var(--bg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Author & Social Links */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .social-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: background-color 0.18s var(--ease-apple), border-color 0.18s var(--ease-apple), transform 0.18s var(--ease-apple), box-shadow 0.18s var(--ease-apple);
+    }
+    .social-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      text-decoration: none;
+    }
+    .social-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      font-weight: 600;
+    }
+    .social-value {
+      color: var(--text-heading);
+      font-weight: 500;
+      font-size: 0.92rem;
+      word-break: break-all;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      margin-top: 56px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-tertiary);
+      font-size: 0.84rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a { color: var(--text-muted); }
+    .footer-links a:hover { color: var(--text-heading); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .topbar { padding: 0 16px; }
+      .topbar-link { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.24s var(--ease-apple);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main {
+        margin-left: 0;
+        padding: 28px 20px 64px;
+      }
+      .hero {
+        padding: 28px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <img src="assets/goravel.svg" alt="Goravel Logo" />
+      <span>Goravel OpenAPI</span>
+      <span class="version-badge">OpenAPI 3.0.3</span>
+    </a>
+    <div class="topbar-actions">
+      <a class="topbar-link" href="https://pkg.go.dev/github.com/rusmanplatd/goravel-openapi" target="_blank" rel="noopener">pkg.go.dev</a>
+      <a class="topbar-link" href="https://github.com/rusmanplatd/goravel-openapi" target="_blank" rel="noopener">GitHub</a>
+      <a class="topbar-link" href="https://rusmanplatd.id" target="_blank" rel="noopener">rusmanplatd.id</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">Menu</button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group">
+        <div class="nav-title">Getting Started</div>
+        <ul class="nav-list">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#installation">Installation</a></li>
+          <li><a href="#generating">Generating Specs</a></li>
+          <li><a href="#project-layout">Scanned Directories</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Annotations</div>
+        <ul class="nav-list">
+          <li><a href="#controller-annotations">Controller Annotations</a></li>
+          <li><a href="#parameters-responses">Params &amp; Composition</a></li>
+          <li><a href="#scenarios-examples">Scenarios &amp; Examples</a></li>
+          <li><a href="#security-schemes">Security Schemes</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Schemas &amp; Validation</div>
+        <ul class="nav-list">
+          <li><a href="#validation-rules">Validation Rules</a></li>
+          <li><a href="#struct-tags">Struct Tags &amp; Comments</a></li>
+          <li><a href="#type-mappings">Go-to-OpenAPI Types</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Reference</div>
+        <ul class="nav-list">
+          <li><a href="#configuration">Configuration</a></li>
+          <li><a href="#programmatic-api">Go Facade &amp; API</a></li>
+          <li><a href="#author">Author &amp; Links</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="hero" id="overview">
+        <h1>Goravel OpenAPI</h1>
+        <p>
+          Generate validated OpenAPI 3.0.3 YAML and JSON specifications directly from your <a href="https://www.goravel.dev/" target="_blank" rel="noopener">Goravel</a> source code. Parses routes, controller annotations, models, request validation rules, and Go example payloads using Go's AST.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="#installation">Get Started</a>
+          <a class="btn btn-secondary" href="https://pkg.go.dev/github.com/rusmanplatd/goravel-openapi" target="_blank" rel="noopener">Go Reference</a>
+          <a class="btn btn-secondary" href="https://github.com/rusmanplatd/goravel-openapi" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </div>
+
+      <section>
+        <div class="grid">
+          <div class="card">
+            <h4>AST-Driven Discovery</h4>
+            <p>Inspects <code>routes/</code>, controllers, models, requests, and responses statically—no runtime reflection or boilerplate registration required.</p>
+          </div>
+          <div class="card">
+            <h4>Validation Rule Extraction</h4>
+            <p>Reads Goravel <code>Rules()</code> methods and <code>binding:</code> tags to emit <code>required</code>, <code>minimum</code>, <code>maximum</code>, <code>minLength</code>, <code>maxLength</code>, and formats.</p>
+          </div>
+          <div class="card">
+            <h4>Schema Composition</h4>
+            <p>Supports <code>{oneOf}</code>, <code>{anyOf}</code>, <code>{allOf}</code>, pipe-separated response types, and automatic merging of multiple lines per status code.</p>
+          </div>
+          <div class="card">
+            <h4>Paired Scenarios &amp; Examples</h4>
+            <p>Bind real Go <code>var</code>/<code>const</code> structs, maps, and JSON strings across <code>app/</code> and <code>modules/</code> with <code>@Scenario</code>, <code>@RequestExample</code>, and <code>@ResponseExample</code>.</p>
+          </div>
+          <div class="card">
+            <h4>Structural Validation</h4>
+            <p>Automatically resolves missing <code>$ref</code> schemas and validates the generated OpenAPI 3.0.3 document before writing YAML and JSON.</p>
+          </div>
+          <div class="card">
+            <h4>Artisan &amp; Facade Ready</h4>
+            <p>Run <code>openapi:generate</code> from the CLI or call <code>facades.OpenAPI().Generate()</code> in your Go tooling and CI pipelines.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="installation">
+        <h2>Installation</h2>
+        <p>Install the package in your Goravel project using the Artisan package installer:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-bash">go run . artisan package:install github.com/rusmanplatd/goravel-openapi</code></pre>
+        </div>
+        <p>The installer automatically:</p>
+        <ul>
+          <li>Registers <code>&amp;openapi.ServiceProvider{}</code> in <code>bootstrap/providers.go</code></li>
+          <li>Publishes <code>config/openapi.go</code> with default metadata and output paths</li>
+          <li>Registers the <code>openapi:generate</code> Artisan command</li>
+        </ul>
+
+        <h3>Manual Installation</h3>
+        <p>If you prefer manual setup, fetch the module and register the provider in <code>bootstrap/providers.go</code>:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-bash">go get github.com/rusmanplatd/goravel-openapi</code></pre>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">import (
+    "github.com/goravel/framework/contracts/foundation"
+    openapi "github.com/rusmanplatd/goravel-openapi"
+)
+
+func Providers() []foundation.ServiceProvider {
+    return []foundation.ServiceProvider{
+        // ...
+        &amp;openapi.ServiceProvider{},
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="generating">
+        <h2>Generating Specifications</h2>
+        <p>Run the Artisan command from your project root to parse your codebase and emit both YAML and JSON OpenAPI 3.0.3 documents:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-bash">go run . artisan openapi:generate</code></pre>
+        </div>
+        <p>By default, the generator writes validated specs to:</p>
+        <ul>
+          <li><code>public/docs/openapi.yaml</code></li>
+          <li><code>public/docs/openapi.json</code></li>
+        </ul>
+        <div class="callout">
+          <strong>Development Server URL:</strong> The generator reads <code>http.port</code> (default <code>7600</code>) for the local development server entry and <code>openapi.production_url</code> for the production server entry.
+        </div>
+      </section>
+
+      <section id="project-layout">
+        <h2>Scanned Directories</h2>
+        <p><code>openapi:generate</code> walks standard Goravel directories and modular layouts automatically:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Directory</th><th>Purpose</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>routes/</code></td><td>Parses registered HTTP routes, route groups, middleware, and controller handler bindings.</td></tr>
+              <tr><td><code>app/http/controllers/</code></td><td>Extracts controller method annotations, dynamic <code>@Tags</code>, and <code>@TagDescription</code> metadata.</td></tr>
+              <tr><td><code>app/models/</code></td><td>Builds reusable component schemas from model structs, tags, and doc comments. Also loads <code>goravel-supabase/auth</code> models when installed.</td></tr>
+              <tr><td><code>app/http/requests/</code></td><td>Parses request payload structs and extracts validation constraints from <code>Rules()</code> methods.</td></tr>
+              <tr><td><code>app/http/responses/</code></td><td>Parses response envelope and DTO structs into <code>components.schemas</code>.</td></tr>
+              <tr><td><code>app/http/{requests,responses}/examples</code></td><td>Loads package-level Go <code>var</code>/<code>const</code> values as structured OpenAPI examples.</td></tr>
+              <tr><td><code>modules/**/http/{requests,responses}/examples</code></td><td>Recursively discovers modular request and response example packages.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="controller-annotations">
+        <h2>Controller Annotations</h2>
+        <p>Place annotations in the doc comment directly above any controller method:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">// Store creates a new project.
+// @Summary Create project
+// @Description Creates a new project inside the active organization.
+// @Tags Projects
+// @TagDescription Project management endpoints
+// @ID createProject
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param body body requests.CreateProjectRequest true "Project payload"
+// @Success 201 {object} responses.ProjectResponse "Project created"
+// @Failure 422 {object} responses.ValidationErrorResponse "Validation failed"
+// @Router /api/v1/projects [post]
+func (c *ProjectController) Store(ctx http.Context) http.Response {
+    // ...
+}</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Annotation</th><th>Syntax &amp; Behavior</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>@Summary</code></td><td><code>@Summary Short operation title</code></td></tr>
+              <tr><td><code>@Description</code></td><td><code>@Description Detailed description</code> — supports multi-line descriptions until the next <code>@</code> tag.</td></tr>
+              <tr><td><code>@Tags</code></td><td><code>@Tags Projects, Admin</code> — comma-separated tag names collected dynamically into root <code>tags</code>.</td></tr>
+              <tr><td><code>@TagDescription</code></td><td><code>@TagDescription Project management endpoints</code> — attaches a description to the primary tag.</td></tr>
+              <tr><td><code>@ID</code></td><td><code>@ID createProject</code> — overrides the auto-generated camelCase <code>operationId</code>.</td></tr>
+              <tr><td><code>@Accept</code> / <code>@Consumes</code></td><td><code>@Accept json</code> — shorthands: <code>json</code>, <code>xml</code>, <code>form</code>, <code>multipart</code> (or full MIME types).</td></tr>
+              <tr><td><code>@Produce</code></td><td><code>@Produce json</code> — shorthands: <code>json</code>, <code>xml</code>, <code>html</code>, <code>plain</code> (or full MIME types).</td></tr>
+              <tr><td><code>@Router</code></td><td><code>@Router /api/v1/projects [post]</code> — overrides or declares the route path and HTTP method.</td></tr>
+              <tr><td><code>@Security</code></td><td><code>@Security BearerAuth</code> or <code>@Security oauth2 [read:projects, write:projects]</code>.</td></tr>
+              <tr><td><code>@Public</code></td><td>Marks an endpoint as unauthenticated (clears default <code>BearerAuth</code> requirement).</td></tr>
+              <tr><td><code>@Deprecated</code></td><td>Marks the OpenAPI operation with <code>deprecated: true</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="parameters-responses">
+        <h2>Parameters &amp; Response Composition</h2>
+
+        <h3>Parameters (<code>@Param</code>)</h3>
+        <p>Declare path, query, header, or body parameters with optional schema extras:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">// @Param id path string true "Project UUID" format(uuid)
+// @Param page query integer false "Page number" default(1) minimum(1)
+// @Param status query string false "Filter by status" Enums(draft,active,archived)
+// @Param body body requests.UpdateProjectRequest true "Updated project payload"</code></pre>
+        </div>
+        <p>Parameters with <code>in</code> set to <code>body</code> are automatically promoted to OpenAPI 3.0 <code>requestBody</code> using the operation's <code>@Accept</code> content type (defaulting to <code>application/json</code>). Path parameters are automatically marked <code>required: true</code>.</p>
+
+        <h3>Responses &amp; Composition (<code>@Success</code> / <code>@Failure</code>)</h3>
+        <p>Supported wrappers include <code>object</code>, <code>array</code>, <code>string</code>, <code>integer</code>, <code>number</code>, <code>boolean</code>, <code>oneOf</code>, <code>anyOf</code>, and <code>allOf</code>. Pipe-separated types or repeated lines with the same status code are merged automatically:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">// Single object or array response
+// @Success 200 {object} responses.ProjectResponse "Single project"
+// @Success 200 {array}  responses.ProjectResponse "List of projects"
+
+// Polymorphic composition with oneOf / anyOf / allOf
+// @Success 200 {oneOf}  responses.CardPayment|responses.BankPayment "Payment result"
+// @Success 200 {anyOf}  responses.SummaryDTO|responses.DetailDTO "Flexible payload"
+// @Success 200 {allOf}  responses.BaseEnvelope|responses.ProjectData "Composed envelope"
+
+// Pipe separator with {object} or multiple lines for the same status code defaults to oneOf
+// @Failure 400 {object} responses.ValidationError|responses.DomainError "Bad request"</code></pre>
+        </div>
+      </section>
+
+      <section id="scenarios-examples">
+        <h2>Scenarios &amp; Examples</h2>
+        <p>Define reusable Go <code>var</code> or <code>const</code> literals (structs, maps, slices, or JSON strings) in your controller file or in <code>examples/</code> directories, then reference them in annotations. The AST evaluator converts them into native OpenAPI objects.</p>
+
+        <h3>Paired Request &amp; Response Scenarios (<code>@Scenario</code>)</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">// @Scenario minimal "Minimal project" CreateProjectMinimalReq 201 CreateProjectMinimalResp
+// @Scenario full    "Full project with metadata" examples.CreateProjectFullReq 201 examples.CreateProjectFullResp</code></pre>
+        </div>
+
+        <h3>Standalone Request &amp; Response Examples</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">// Single or named request examples
+// @RequestExample CreateProjectReq
+// @RequestExample enterprise "Enterprise plan payload" examples.EnterpriseProjectReq
+
+// Single or named scenario response examples
+// @ResponseExample 200 ProjectListExample
+// @ResponseExample 201:full_data "Full response payload" examples.ProjectCreatedFull</code></pre>
+        </div>
+
+        <h3>Example Definition in Go</h3>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">package examples
+
+var CreateProjectFullReq = map[string]any{
+    "name":        "Apollo Redesign",
+    "slug":        "apollo-redesign",
+    "visibility":  "private",
+    "budget_cents": 250000,
+}
+
+const ProjectCreatedFull = `{
+  "data": {
+    "id": "0194b1a0-7f4e-7c2d-9b1a-8e3f4c5d6e7f",
+    "name": "Apollo Redesign",
+    "status": "active"
+  }
+}`</code></pre>
+        </div>
+      </section>
+
+      <section id="security-schemes">
+        <h2>Security Schemes</h2>
+        <p>The generator registers four standard OpenAPI 3.0 security schemes under <code>components.securitySchemes</code> and applies <code>BearerAuth</code> by default unless an endpoint is annotated with <code>@Public</code> or a custom <code>@Security</code> directive:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Scheme Name</th><th>Type</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>BearerAuth</code></td><td><code>http</code></td><td><code>scheme: bearer</code>, <code>bearerFormat: JWT</code> (default global security)</td></tr>
+              <tr><td><code>apiKey</code></td><td><code>apiKey</code></td><td>Header <code>X-API-Key</code></td></tr>
+              <tr><td><code>oauth2</code></td><td><code>oauth2</code></td><td><code>authorizationCode</code> and <code>clientCredentials</code> flows</td></tr>
+              <tr><td><code>basicAuth</code></td><td><code>http</code></td><td><code>scheme: basic</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="validation-rules">
+        <h2>Validation Rule Extraction</h2>
+        <p>For request structs in <code>app/http/requests/</code> that implement a Goravel <code>Rules(ctx http.Context) map[string]string</code> method, the generator parses the validation map and enriches the corresponding OpenAPI schema properties automatically:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">type CreateProjectRequest struct {
+    Name    string   `json:"name"`
+    Email   string   `json:"owner_email"`
+    Budget  float64  `json:"budget"`
+    Status  string   `json:"status"`
+    StartAt string   `json:"start_at"`
+}
+
+func (r *CreateProjectRequest) Rules(ctx http.Context) map[string]string {
+    return map[string]string{
+        "name":        "required|min_len:3|max_len:120",
+        "owner_email": "required|email",
+        "budget":      "numeric|min:0|max:1000000",
+        "status":      "required|in:draft,active,archived",
+        "start_at":    "date_time",
+    }
+}</code></pre>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Goravel Rule</th><th>OpenAPI Schema Output</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>required</code></td><td>Adds the field name to the parent schema's <code>required</code> array</td></tr>
+              <tr><td><code>numeric</code> / <code>integer</code></td><td>Sets <code>type: number</code> or <code>type: integer</code></td></tr>
+              <tr><td><code>min:&lt;n&gt;</code> / <code>max:&lt;n&gt;</code></td><td>Sets <code>minimum</code>/<code>maximum</code> for numbers, or <code>minLength</code>/<code>maxLength</code> for strings</td></tr>
+              <tr><td><code>min_len:&lt;n&gt;</code> / <code>max_len:&lt;n&gt;</code></td><td>Sets <code>minLength</code> / <code>maxLength</code></td></tr>
+              <tr><td><code>email</code> / <code>uuid</code> / <code>date</code> / <code>date_time</code></td><td>Sets <code>format</code> to <code>email</code>, <code>uuid</code>, <code>date</code>, or <code>date-time</code></td></tr>
+              <tr><td><code>in:a,b,c</code></td><td>Documents allowed values in the property description</td></tr>
+              <tr><td><code>items.*.field</code></td><td>Applies validation rules recursively to nested array item properties</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="struct-tags">
+        <h2>Struct Tags &amp; Comments</h2>
+        <p>Model, request, and response structs support JSON/form tags, <code>binding:</code> tags, and field-level doc comments:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">// @Description Represents a project resource
+type Project struct {
+    // @Description Unique project identifier
+    // @Example "0194b1a0-7f4e-7c2d-9b1a-8e3f4c5d6e7f"
+    ID string `json:"id"`
+
+    // @Description Human-readable project name
+    // @Example "Apollo Redesign"
+    Name string `json:"name" binding:"required,min=3"`
+
+    InternalSecret string `json:"-"` // Omitted from schema
+}</code></pre>
+        </div>
+        <ul>
+          <li><code>json:"name"</code> (falls back to <code>form:"name"</code>) sets the property key; <code>json:"-"</code> excludes the field.</li>
+          <li><code>binding:"required,min=3"</code> marks fields required and sets minimum length constraints.</li>
+          <li><code>@Description</code> and <code>@Example</code> (or plain Go doc/inline comments) populate OpenAPI descriptions and examples.</li>
+        </ul>
+      </section>
+
+      <section id="type-mappings">
+        <h2>Go-to-OpenAPI Type Mappings</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Go / Annotation Type</th><th>OpenAPI 3.0 Schema</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>string</code></td><td><code>type: string</code></td></tr>
+              <tr><td><code>file</code></td><td><code>type: string, format: binary</code></td></tr>
+              <tr><td><code>int</code>, <code>int8..64</code>, <code>uint</code>, <code>uint8..64</code>, <code>integer</code></td><td><code>type: integer</code></td></tr>
+              <tr><td><code>float32</code>, <code>float64</code>, <code>number</code></td><td><code>type: number</code></td></tr>
+              <tr><td><code>bool</code>, <code>boolean</code></td><td><code>type: boolean</code></td></tr>
+              <tr><td><code>time.Time</code>, <code>Time</code></td><td><code>type: string, format: date-time</code></td></tr>
+              <tr><td><code>[]T</code></td><td><code>type: array, items: &lt;schema(T)&gt;</code></td></tr>
+              <tr><td><code>map[K]V</code>, <code>any</code>, <code>interface{}</code>, <code>object</code></td><td><code>type: object</code></td></tr>
+              <tr><td><code>pkg.StructName</code> / <code>*StructName</code></td><td><code>$ref: "#/components/schemas/StructName"</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="configuration">
+        <h2>Configuration (<code>config/openapi.go</code>)</h2>
+        <p>Customize API metadata, server URLs, and output file paths in <code>config/openapi.go</code>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Key</th><th>Default</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>openapi.title</code></td><td><code>"Goravel API"</code></td><td>OpenAPI <code>info.title</code> value.</td></tr>
+              <tr><td><code>openapi.description</code></td><td><code>"Multi-organization API with role-based access control and activity logging"</code></td><td>OpenAPI <code>info.description</code> value.</td></tr>
+              <tr><td><code>openapi.version</code></td><td><code>"1.0.0"</code></td><td>OpenAPI <code>info.version</code> value.</td></tr>
+              <tr><td><code>openapi.contact.name</code></td><td><code>"Goravel Team"</code></td><td>Contact name in <code>info.contact.name</code>.</td></tr>
+              <tr><td><code>openapi.contact.email</code></td><td><code>"support@goravel.com"</code></td><td>Contact email in <code>info.contact.email</code>.</td></tr>
+              <tr><td><code>openapi.contact.url</code></td><td><code>"https://goravel.com"</code></td><td>Contact URL in <code>info.contact.url</code>.</td></tr>
+              <tr><td><code>openapi.production_url</code></td><td><code>"https://api.goravel.com"</code></td><td>Production server URL added to root <code>servers</code>.</td></tr>
+              <tr><td><code>openapi.output_yaml</code></td><td><code>"public/docs/openapi.yaml"</code></td><td>Destination path for the generated YAML specification.</td></tr>
+              <tr><td><code>openapi.output_json</code></td><td><code>"public/docs/openapi.json"</code></td><td>Destination path for the generated JSON specification.</td></tr>
+              <tr><td><code>http.port</code></td><td><code>"7600"</code></td><td>Port used to construct the local <code>http://localhost:&lt;port&gt;</code> development server URL.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="programmatic-api">
+        <h2>Go Facade &amp; Programmatic API</h2>
+        <p>Invoke OpenAPI specification generation directly from Go code using the <code>OpenAPI</code> facade or constructor:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">package main
+
+import (
+    "log"
+
+    "github.com/rusmanplatd/goravel-openapi/facades"
+)
+
+func generateDocs() {
+    if err := facades.OpenAPI().Generate(); err != nil {
+        log.Fatalf("failed to generate OpenAPI spec: %v", err)
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="author">
+        <h2>Author &amp; Links</h2>
+        <p>Maintained by <strong>rusmanplatd</strong>. Connect or reach out via any of the channels below:</p>
+        <div class="social-grid">
+          <a class="social-card" href="mailto:rusmanplatd@gmail.com">
+            <span class="social-label">Email</span>
+            <span class="social-value">rusmanplatd@gmail.com</span>
+          </a>
+          <a class="social-card" href="https://rusmanplatd.id" target="_blank" rel="noopener">
+            <span class="social-label">Website</span>
+            <span class="social-value">https://rusmanplatd.id</span>
+          </a>
+          <a class="social-card" href="https://instagram.com/rusmanplatd" target="_blank" rel="noopener">
+            <span class="social-label">Instagram</span>
+            <span class="social-value">instagram.com/rusmanplatd</span>
+          </a>
+          <a class="social-card" href="https://linkedin.com/in/rusmanplatd" target="_blank" rel="noopener">
+            <span class="social-label">LinkedIn</span>
+            <span class="social-value">linkedin.com/in/rusmanplatd</span>
+          </a>
+          <a class="social-card" href="https://twitter.com/rusmanplatd" target="_blank" rel="noopener">
+            <span class="social-label">Twitter / X</span>
+            <span class="social-value">twitter.com/rusmanplatd</span>
+          </a>
+          <a class="social-card" href="https://github.com/rusmanplatd/goravel-openapi" target="_blank" rel="noopener">
+            <span class="social-label">GitHub</span>
+            <span class="social-value">rusmanplatd/goravel-openapi</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <div>MIT License &copy; 2026 <a href="https://rusmanplatd.id" target="_blank" rel="noopener">rusmanplatd</a></div>
+        <div class="footer-links">
+          <a href="mailto:rusmanplatd@gmail.com">Email</a>
+          <a href="https://rusmanplatd.id" target="_blank" rel="noopener">Web</a>
+          <a href="https://instagram.com/rusmanplatd" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://linkedin.com/in/rusmanplatd" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://twitter.com/rusmanplatd" target="_blank" rel="noopener">X / Twitter</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("openapi-theme", next);
+    });
+
+    // Mobile sidebar toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const sidebarBackdrop = document.getElementById("sidebarBackdrop");
+    const closeSidebar = () => {
+      sidebar.classList.remove("open");
+      sidebarBackdrop.classList.remove("open");
+    };
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      sidebarBackdrop.classList.toggle("open");
+    });
+    sidebarBackdrop.addEventListener("click", closeSidebar);
+    sidebar.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeSidebar);
+    });
+
+    // Copy buttons for code blocks
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const code = btn.parentElement.querySelector("pre code")?.textContent || "";
+        try {
+          await navigator.clipboard.writeText(code);
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = "Copy";
+            btn.classList.remove("copied");
+          }, 1600);
+        } catch {
+          btn.textContent = "Error";
+        }
+      });
+    });
+
+    // Highlight active sidebar link on scroll
+    const navLinks = Array.from(document.querySelectorAll(".nav-list a"));
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((a) => a.classList.remove("active"));
+            const active = navLinks.find((a) => a.getAttribute("href") === "#" + entry.target.id);
+            if (active) active.classList.add("active");
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px" }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js" defer onload="window.hljs && hljs.highlightAll()"></script>
+</body>
+</html>
