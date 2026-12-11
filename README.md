@@ -5,7 +5,7 @@
 Run the command below in your project to install the package automatically:
 
 ```bash
-./artisan package:install github.com/goravel/example-package
+./artisan package:install github.com/rusmanplatd/goravel-openapi
 ``` 
 
 Or check [the setup file](./setup/setup.go) to install the package manually.
@@ -14,7 +14,7 @@ Or check [the setup file](./setup/setup.go) to install the package manually.
 
 ```
 // main.go
-import examplefacades "github.com/goravel/example-package/facades"
+import examplefacades "github.com/rusmanplatd/goravel-openapi/facades"
 
 fmt.Println(examplefacades.Hello().World())
 ```

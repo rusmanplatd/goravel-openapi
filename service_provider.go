@@ -1,35 +1,32 @@
-package hello
+package openapi
 
 import (
 	"github.com/goravel/framework/contracts/console"
 	"github.com/goravel/framework/contracts/foundation"
 
-	"github.com/goravel/example-package/commands"
+	"github.com/rusmanplatd/goravel-openapi/commands"
 )
 
-const Binding = "hello"
+const Binding = "openapi"
 
 var App foundation.Application
 
-type ServiceProvider struct {
-}
+type ServiceProvider struct{}
 
 func (receiver *ServiceProvider) Register(app foundation.Application) {
 	App = app
 
 	app.Bind(Binding, func(app foundation.Application) (any, error) {
-		return NewHello(app.MakeConfig()), nil
+		return NewOpenAPI(app.MakeConfig()), nil
 	})
 }
 
 func (receiver *ServiceProvider) Boot(app foundation.Application) {
-	// The config file will be published to the project's config directory when installing by setup/setup.go.
-	// You can also publish this config file manually: ./artisan vendor:publish --package=github.com/goravel/example-package
-	app.Publishes("github.com/goravel/example-package", map[string]string{
-		"setup/config/hello.go": app.ConfigPath("hello.go"),
+	app.Publishes("github.com/rusmanplatd/goravel-openapi", map[string]string{
+		"setup/config/openapi.go": app.ConfigPath("openapi.go"),
 	})
 
 	app.Commands([]console.Command{
-		commands.NewHello(),
+		commands.NewGenerateOpenApi(app.MakeConfig()),
 	})
 }
