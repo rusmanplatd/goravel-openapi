@@ -23,7 +23,9 @@ func (receiver *ServiceProvider) Register(app foundation.Application) {
 
 func (receiver *ServiceProvider) Boot(app foundation.Application) {
 	app.Publishes("github.com/rusmanplatd/goravel-openapi", map[string]string{
-		"setup/config/openapi.go": app.ConfigPath("openapi.go"),
+		"setup/config/openapi.go":        app.ConfigPath("openapi.go"),
+		"setup/public/docs/openapi.html": app.PublicPath("docs/openapi.html"),
+		"setup/public/docs/scalar.html":  app.PublicPath("docs/scalar.html"),
 	})
 
 	app.Commands([]console.Command{

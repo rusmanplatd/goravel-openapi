@@ -1473,9 +1473,10 @@ func (r *GenerateOpenApi) Handle(ctx console.Context) error {
 	ctx.Info("OpenAPI 3.0 documentation generated successfully!")
 	ctx.Info("You can view the API documentation at:")
 	port := r.getString("http.port", "7600")
-	ctx.Info(fmt.Sprintf("- OpenAPI 3.0 UI: http://localhost:%s/api/docs/openapi.html", port))
-	ctx.Info(fmt.Sprintf("- OpenAPI 3.0 YAML: http://localhost:%s/api/docs/openapi.yaml", port))
-	ctx.Info(fmt.Sprintf("- OpenAPI 3.0 JSON: http://localhost:%s/api/docs/openapi.json", port))
+	ctx.Info(fmt.Sprintf("- OpenAPI 3.0 UI (Swagger): http://localhost:%s/api/docs/openapi.html", port))
+	ctx.Info(fmt.Sprintf("- OpenAPI 3.0 UI (Scalar):  http://localhost:%s/api/docs/scalar.html", port))
+	ctx.Info(fmt.Sprintf("- OpenAPI 3.0 YAML:         http://localhost:%s/api/docs/openapi.yaml", port))
+	ctx.Info(fmt.Sprintf("- OpenAPI 3.0 JSON:         http://localhost:%s/api/docs/openapi.json", port))
 
 	return nil
 }

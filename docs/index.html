@@ -772,6 +772,7 @@
         <ul>
           <li>Registers <code>&amp;openapi.ServiceProvider{}</code> in <code>bootstrap/providers.go</code></li>
           <li>Publishes <code>config/openapi.go</code> with default metadata and output paths</li>
+          <li>Publishes <code>public/docs/openapi.html</code> (Swagger UI) and <code>public/docs/scalar.html</code> (Scalar API Reference)</li>
           <li>Registers the <code>openapi:generate</code> Artisan command</li>
         </ul>
 
@@ -808,6 +809,16 @@ func Providers() []foundation.ServiceProvider {
         <ul>
           <li><code>public/docs/openapi.yaml</code></li>
           <li><code>public/docs/openapi.json</code></li>
+        </ul>
+        <h3>Serving Interactive Docs (Swagger UI &amp; Scalar)</h3>
+        <p>Expose <code>public/docs</code> in your Goravel route file to serve both the generated specs and the published HTML viewers:</p>
+        <div class="code-wrap">
+          <button class="copy-btn" data-copy>Copy</button>
+          <pre><code class="language-go">facades.Route().Static("/api/docs", "./public/docs")</code></pre>
+        </div>
+        <ul>
+          <li><strong>Swagger UI:</strong> <code>http://localhost:7600/api/docs/openapi.html</code> (loads <code>/api/docs/openapi.yaml</code> with fallback to <code>/api/docs/openapi.json</code>)</li>
+          <li><strong>Scalar API Reference:</strong> <code>http://localhost:7600/api/docs/scalar.html</code></li>
         </ul>
         <div class="callout">
           <strong>Development Server URL:</strong> The generator reads <code>http.port</code> (default <code>7600</code>) for the local development server entry and <code>openapi.production_url</code> for the production server entry.

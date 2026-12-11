@@ -11,8 +11,19 @@ import (
 
 func main() {
 	setup := packages.Setup(os.Args)
+	module := setup.Paths().Module().String()
 
-	config, err := file.GetPackageContent(setup.Paths().Module().String(), "setup/config/openapi.go")
+	config, err := file.GetPackageContent(module, "setup/config/openapi.go")
+	if err != nil {
+		panic(err)
+	}
+
+	openapiHTML, err := file.GetPackageContent(module, "setup/public/docs/openapi.html")
+	if err != nil {
+		panic(err)
+	}
+
+	scalarHTML, err := file.GetPackageContent(module, "setup/public/docs/scalar.html")
 	if err != nil {
 		panic(err)
 	}
@@ -26,7 +37,15 @@ func main() {
 
 		// Add the config file to the config directory
 		modify.File(path.Config("openapi.go")).Overwrite(config),
+
+		// Add Swagger UI and Scalar HTML viewers to public/docs
+		modify.File(path.Public("docs", "openapi.html")).Overwrite(openapiHTML),
+		modify.File(path.Public("docs", "scalar.html")).Overwrite(scalarHTML),
 	).Uninstall(
+		// Remove Swagger UI and Scalar HTML viewers from public/docs
+		modify.File(path.Public("docs", "scalar.html")).Remove(),
+		modify.File(path.Public("docs", "openapi.html")).Remove(),
+
 		// Remove the config file from the config directory
 		modify.File(path.Config("openapi.go")).Remove(),
 

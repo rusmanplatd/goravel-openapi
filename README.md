@@ -13,7 +13,7 @@
 ## Features
 
 - **Zero-runtime AST generation**: Scans `routes/`, `app/http/controllers/`, `app/models/`, `app/http/requests/`, and `app/http/responses/` directly from Go source
-- **Dual YAML & JSON output**: Generates structurally validated OpenAPI 3.0.3 specs to `public/docs/openapi.yaml` and `public/docs/openapi.json` (configurable)
+- **Dual YAML & JSON output + interactive viewers**: Generates structurally validated OpenAPI 3.0.3 specs to `public/docs/openapi.yaml` and `public/docs/openapi.json`, and publishes ready-to-use Swagger UI (`public/docs/openapi.html`) and Scalar (`public/docs/scalar.html`) viewers
 - **Rich controller annotations**: Supports `@Summary`, `@Description`, `@Tags`, `@TagDescription`, `@Param`, `@Success`, `@Failure`, `@Router`, `@Accept`/`@Consumes`, `@Produce`, `@Security`, `@Public`, `@Deprecated`, and `@ID`
 - **Schema composition**: Supports `{oneOf}`, `{anyOf}`, `{allOf}`, pipe-separated types (`responses.A|responses.B`), and automatic merging of multiple response lines per status code
 - **Paired scenarios & Go examples**: Link Go `var`/`const` payloads from `app/` and `modules/**/http/{requests,responses}/examples` using `@Scenario`, `@RequestExample`, and `@ResponseExample`
@@ -29,7 +29,12 @@ Install the package using Goravel's package installer:
 go run . artisan package:install github.com/rusmanplatd/goravel-openapi
 ```
 
-This registers `&openapi.ServiceProvider{}` in `bootstrap/providers.go` and publishes `config/openapi.go`.
+This registers `&openapi.ServiceProvider{}` in `bootstrap/providers.go` and publishes:
+- `config/openapi.go`
+- `public/docs/openapi.html` (Swagger UI)
+- `public/docs/scalar.html` (Scalar API Reference)
+
+Serve the `public/docs` directory from your Goravel routes (for example, `facades.Route().Static("/api/docs", "./public/docs")`) to view your API docs at `/api/docs/openapi.html` or `/api/docs/scalar.html`.
 
 ## Usage
 
